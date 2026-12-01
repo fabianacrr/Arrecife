@@ -1,0 +1,12 @@
+Salve as oito fotos da coleção nesta pasta com estes nomes:
+
+01-placa-feliz-natal.jpg
+02-sagrada-familia.jpg
+03-quebra-nozes.jpg
+04-presepio-de-natal.jpg
+05-trio-de-renas.jpg
+06-anjo-de-natal.jpg
+07-mini-bonecos-natalinos.jpg
+08-arvore-de-natal.jpg
+
+Depois disso, as fotos podem ser conectadas ao catálogo sem alterar nomes, preços ou variantes.

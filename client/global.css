@@ -1,0 +1,403 @@
+/** @import must precede all other statements */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Manrope:wght@400;500;600;700&display=swap");
+
+@import "tailwindcss";
+
+/* Theme, content globs, and plugins are declared in tailwind.config.ts. */
+@config "../tailwind.config.ts";
+
+@layer base {
+  /**
+   * ArRECIFE brand theme
+   * tailwind.config.ts expects the following color variables to be expressed as HSL values.
+   * A different format will require also updating the theme in tailwind.config.ts.
+  */
+  :root {
+    --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+    --duration-fast: 400ms;
+    --duration-base: 500ms;
+    --duration-slow: 800ms;
+
+    --cream: 42 25% 96%;
+    --tan: 38 14% 87%;
+    --brown: 351 39% 24%;
+    --ink: 30 10% 12%;
+    --forest: 72 10% 29%;
+
+    --background: 42 25% 96%;
+    --foreground: 30 10% 12%;
+
+    --card: 42 25% 96%;
+    --card-foreground: 30 10% 12%;
+
+    --popover: 42 25% 96%;
+    --popover-foreground: 30 10% 12%;
+
+    --primary: 351 39% 24%;
+    --primary-foreground: 42 25% 96%;
+
+    --secondary: 38 14% 87%;
+    --secondary-foreground: 30 10% 12%;
+
+    --muted: 38 14% 87%;
+    --muted-foreground: 30 6% 42%;
+
+    --accent: 72 10% 29%;
+    --accent-foreground: 42 25% 96%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 30 4% 94%;
+
+    --border: 36 12% 80%;
+    --input: 36 12% 76%;
+    --ring: 351 39% 24%;
+
+    --radius: 0.125rem;
+
+    --sidebar-background: 30 4% 94%;
+    --sidebar-foreground: 0 0% 10%;
+    --sidebar-primary: 20 33% 27%;
+    --sidebar-primary-foreground: 30 4% 94%;
+    --sidebar-accent: 37 27% 88%;
+    --sidebar-accent-foreground: 0 0% 10%;
+    --sidebar-border: 20 10% 85%;
+    --sidebar-ring: 20 33% 27%;
+  }
+
+  .dark {
+    --background: 0 0% 10%;
+    --foreground: 30 4% 94%;
+
+    --card: 0 0% 12%;
+    --card-foreground: 30 4% 94%;
+
+    --popover: 0 0% 12%;
+    --popover-foreground: 30 4% 94%;
+
+    --primary: 30 4% 94%;
+    --primary-foreground: 20 33% 27%;
+
+    --secondary: 20 15% 20%;
+    --secondary-foreground: 30 4% 94%;
+
+    --muted: 20 15% 20%;
+    --muted-foreground: 30 4% 70%;
+
+    --accent: 155 34% 30%;
+    --accent-foreground: 30 4% 94%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 30 4% 94%;
+
+    --border: 20 15% 20%;
+    --input: 20 15% 20%;
+    --ring: 30 4% 80%;
+
+    --sidebar-background: 0 0% 10%;
+    --sidebar-foreground: 30 4% 94%;
+    --sidebar-primary: 30 4% 94%;
+    --sidebar-primary-foreground: 20 33% 27%;
+    --sidebar-accent: 20 15% 20%;
+    --sidebar-accent-foreground: 30 4% 94%;
+    --sidebar-border: 20 15% 20%;
+    --sidebar-ring: 30 4% 80%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading;
+  }
+
+  :where(p, span, li, h1, h2, h3, h4, h5, h6, a, button, label, td, th) {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  pre,
+  code {
+    overflow-x: auto;
+    white-space: pre;
+  }
+}
+
+::selection {
+  background: hsl(var(--brown));
+  color: hsl(var(--cream));
+}
+
+.editorial-section {
+  padding: 4.5rem 0.75rem;
+}
+
+.editorial-eyebrow {
+  font-family: Manrope, sans-serif;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.editorial-rule-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid currentColor;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.defer-render {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 820px;
+}
+
+.editorial-image {
+  filter: saturate(0.88) contrast(0.96);
+}
+
+@media (min-width: 768px) {
+  .editorial-section {
+    padding: 7.5rem 3rem;
+  }
+
+  .editorial-eyebrow,
+  .editorial-rule-link {
+    font-size: 0.6875rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .process-track::after {
+    transform: scaleX(1);
+    transition: none;
+  }
+
+  .product-card {
+    will-change: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .editorial-section {
+    padding-left: 5rem;
+    padding-right: 5rem;
+  }
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition:
+    opacity var(--duration-base) var(--ease-out-soft),
+    transform var(--duration-base) var(--ease-out-soft);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.hero-vase {
+  transform: translate3d(0, 0, 0) scale(1);
+  transform-origin: center center;
+  will-change: transform;
+}
+
+@media (min-width: 768px) {
+  .hero-vase {
+    transform: translate3d(0, 0, 0) scale(1.08);
+  }
+}
+
+.hero-reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  animation: hero-layer-in var(--duration-slow) var(--ease-out-soft) forwards;
+}
+
+@keyframes hero-layer-in {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.product-card {
+  transform: perspective(800px) rotateY(0) rotateX(0) scale(1);
+  transform-style: preserve-3d;
+  transition: transform var(--duration-fast) var(--ease-out-soft);
+  will-change: transform;
+}
+
+.product-card img {
+  transition: transform var(--duration-base) var(--ease-out-soft);
+}
+
+.product-card[data-reveal] {
+  opacity: 0;
+  transform: perspective(800px) translate3d(0, 20px, 0) rotateY(0) rotateX(0)
+    scale(1);
+  transition:
+    opacity var(--duration-base) var(--ease-out-soft),
+    transform var(--duration-fast) var(--ease-out-soft);
+}
+
+.product-card[data-reveal].is-visible {
+  opacity: 1;
+  transform: perspective(800px) translate3d(0, 0, 0) rotateY(0) rotateX(0)
+    scale(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .product-card:hover img {
+    transform: scale(1.03);
+  }
+}
+
+[data-split-reveal] {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path var(--duration-slow) var(--ease-out-soft);
+}
+
+[data-split-reveal] span {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity var(--duration-base) var(--ease-out-soft),
+    transform var(--duration-base) var(--ease-out-soft);
+}
+
+[data-split-reveal].is-visible {
+  clip-path: inset(0 0 0 0);
+}
+
+[data-split-reveal].is-visible span {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.map-highlight-path {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  transition: stroke-dashoffset 1.2s var(--ease-out-soft);
+}
+
+.map-highlight-path.is-visible {
+  stroke-dashoffset: 0;
+}
+
+@media (max-width: 767px) {
+  .hero-vase {
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .product-card,
+  .product-card[data-reveal],
+  .product-card[data-reveal].is-visible {
+    transform: none;
+    transform-style: flat;
+    will-change: auto;
+  }
+
+  .product-card[data-reveal] {
+    opacity: 0;
+    transition: opacity 400ms var(--ease-out-soft);
+  }
+
+  .product-card[data-reveal].is-visible {
+    opacity: 1;
+  }
+}
+
+.process-track::before,
+.process-track::after {
+  content: "";
+  position: absolute;
+  left: 12.5%;
+  right: 12.5%;
+  top: 0.4rem;
+  height: 1px;
+  transform-origin: left center;
+}
+
+.process-track.process-dark::before {
+  background: hsl(var(--cream) / 0.18);
+}
+
+.process-track.process-dark::after {
+  background: hsl(var(--tan));
+}
+
+.process-track::before {
+  background: hsl(var(--brown) / 0.16);
+}
+
+.process-track::after {
+  background: hsl(var(--brown));
+  transform: scaleX(var(--process-progress, 0));
+  transition: transform 120ms linear;
+}
+
+.cart-badge-pulse {
+  animation: cart-badge-pulse var(--duration-base) var(--ease-out-soft);
+}
+
+@keyframes cart-badge-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.15);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  [data-reveal],
+  [data-split-reveal] span,
+  .hero-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  [data-split-reveal] {
+    clip-path: none !important;
+  }
+
+  .map-highlight-path {
+    stroke-dashoffset: 0 !important;
+  }
+
+  .process-track::after {
+    transform: scaleX(1) !important;
+  }
+}
